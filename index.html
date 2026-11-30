@@ -160,6 +160,15 @@
     .form-status[data-state="error"] { color: #FF7A82; }
     .form-status[data-state="info"] { color: #FFB3B8; }
     .form-status[data-state="success"] { color: #FF7A82; }
+    .login-screen { min-height: 100svh; display: grid; place-items: center; padding: 28px 20px; background: radial-gradient(ellipse at 50% 35%, rgba(230,57,70,.09), transparent 48%); }
+    .login-card { width: min(100%, 410px); padding: 32px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 24px 80px rgba(0,0,0,.35); }
+    .login-brand { margin: 0 0 28px; color: var(--blue-bright); font-size: 13px; font-weight: 650; letter-spacing: .04em; }
+    .login-title { margin: 0 0 9px; font-size: 30px; font-weight: 700; letter-spacing: -.05em; line-height: 1.1; text-transform: none; }
+    .login-description { margin: 0 0 25px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .login-form { display: grid; gap: 16px; }
+    .login-notice { margin: 20px 0 0; color: var(--subtle); font-size: 10px; line-height: 1.7; }
+    #login-status { min-height: 16px; }
+    #portfolio-app[hidden], #login-screen[hidden] { display: none !important; }
     footer { min-height: 79px; display: flex; align-items: center; justify-content: space-between; gap: 18px; color: #8A8A8A; font-size: 10px; }
     .footer-brand { color: #D0D0D0; font-weight: 650; }
     .footer-links { display: flex; gap: 17px; }
@@ -224,6 +233,9 @@
       .skill-grid { grid-template-columns: 1fr; }
       .contact-layout { gap: 32px; }
     }
+    @media (max-width: 420px) {
+      .login-card { padding: 25px 21px; }
+    }
     @media (max-width: 380px) {
       .wrap { width: calc(100% - 32px); }
       .hero-actions { gap: 9px; }
@@ -240,6 +252,29 @@
   </style>
 </head>
 <body>
+  <section class="login-screen" id="login-screen" aria-labelledby="login-title">
+    <div class="login-card">
+      <p class="login-brand">drei.vz</p>
+      <h1 class="login-title" id="login-title">Welcome back</h1>
+      <p class="login-description">Sign in to continue to the portfolio.</p>
+      <form class="login-form" id="login-form">
+        <div class="field">
+          <label for="login-username">Username</label>
+          <input id="login-username" name="username" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="form-bottom">
+          <button class="pill pill-primary submit-button" type="submit">Log in <span class="arrow" aria-hidden="true">↗</span></button>
+          <p class="form-status" id="login-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <p class="login-notice">Demo sign-in only. This static page does not provide secure authentication; credentials are visible in its source code.</p>
+    </div>
+  </section>
+  <div id="portfolio-app" hidden>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap nav-row">
@@ -251,6 +286,7 @@
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
         <a class="nav-cta" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a>
+        <button class="nav-cta" id="logout-button" type="button">Log out</button>
       </nav>
       <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
         <span></span><span></span>
@@ -286,8 +322,8 @@
     <section class="section" id="work" data-section aria-labelledby="work-title">
       <div class="wrap">
         <div class="section-head reveal">
-          <div><span class="section-index">02 / 02 GAME PROJECTS</span><h2 class="section-title" id="work-title">Small games, big fun.</h2></div>
-          <p class="section-description">Two completed games I’ve made so far.</p>
+          <div><span class="section-index">02 / SELECTED WORK</span><h2 class="section-title" id="work-title">Games &amp; web projects.</h2></div>
+          <p class="section-description">A mix of games and web projects I’ve built.</p>
         </div>
         <div class="projects">
           <article class="project-card reveal">
@@ -309,12 +345,13 @@
               <div class="project-title-row"><h3 class="project-title">Floppy Bird</h3><span class="project-year">COMPLETED</span></div>
               <p class="project-description">An arcade-style game where you guide a flying character past obstacles and aim for a high score.</p>
               <div class="tags"><span class="tag">Game Development</span><span class="tag">Completed</span></div>
+              <a class="pill pill-primary" href="floppy-bird.html">Play Floppy Bird <span class="arrow" aria-hidden="true">↗</span></a>
             </div>
           </article>
           <article class="project-card reveal">
             <div class="project-art">
               <span class="project-number">GAME / 02</span>
-              <svg viewBox="0 0 480 220" role="img" aria-label="Find the Color puzzle illustration">
+              <svg viewBox="0 0 480 220" role="img" aria-label="Color Game puzzle illustration">
                 <g transform="translate(151 35)">
                   <rect x="0" y="0" width="50" height="50" rx="7" fill="#E63946"/>
                   <rect x="64" y="0" width="50" height="50" rx="7" fill="#E63946"/>
@@ -333,9 +370,62 @@
               </svg>
             </div>
             <div class="project-info">
-              <div class="project-title-row"><h3 class="project-title">Find the Color</h3><span class="project-year">COMPLETED</span></div>
+              <div class="project-title-row"><h3 class="project-title">Color Game</h3><span class="project-year">COMPLETED</span></div>
               <p class="project-description">A color puzzle where you tap the square with a different shade. Test your visual focus and reaction speed.</p>
               <div class="tags"><span class="tag">Game Development</span><span class="tag">Completed</span></div>
+              <a class="pill pill-primary" href="color-game.html">Play Color Game <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-art">
+              <span class="project-number">WEB / 01</span>
+              <svg viewBox="0 0 480 220" role="img" aria-label="Drei Watch Shop ordering interface illustration">
+                <rect x="122" y="34" width="236" height="139" rx="8" fill="#171717" stroke="#E63946" stroke-width="2"/>
+                <path d="M122 62h236" stroke="#2A2A2A" stroke-width="2"/>
+                <circle cx="140" cy="48" r="3" fill="#FF4D5A"/>
+                <circle cx="152" cy="48" r="3" fill="#737373"/>
+                <circle cx="164" cy="48" r="3" fill="#737373"/>
+                <rect x="144" y="79" width="92" height="76" rx="4" fill="#211719" stroke="#35191C"/>
+                <circle cx="190" cy="117" r="24" fill="#171717" stroke="#FF4D5A" stroke-width="2"/>
+                <path d="M190 117V99m0 18 13 8" stroke="#F5F5F5" stroke-linecap="round" stroke-width="2"/>
+                <path d="M180 94v-8h20v8m-20 46v8h20v-8" fill="#35191C" stroke="#FF4D5A" stroke-width="2"/>
+                <rect x="250" y="83" width="79" height="7" rx="3" fill="#F5F5F5"/>
+                <rect x="250" y="99" width="63" height="5" rx="2" fill="#737373"/>
+                <rect x="250" y="112" width="72" height="5" rx="2" fill="#737373"/>
+                <rect x="250" y="130" width="47" height="17" rx="8" fill="#E63946"/>
+                <text x="273" y="142" text-anchor="middle" fill="#F5F5F5" font-size="7" font-family="Verdana">ORDER</text>
+                <text x="240" y="202" text-anchor="middle" fill="#A3A3A3" font-size="9" letter-spacing="2">WATCH SHOP · RECEIPT</text>
+              </svg>
+            </div>
+            <div class="project-info">
+              <div class="project-title-row"><h3 class="project-title">Drei Watch Shop</h3><span class="project-year">COMPLETED</span></div>
+              <p class="project-description">Browse watches, build an order, calculate change, and print a customer receipt.</p>
+              <div class="tags"><span class="tag">Web App</span><span class="tag">Order Management</span></div>
+              <a class="pill pill-primary" href="watch-shop.html">Open Watch Shop <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-art">
+              <span class="project-number">WEB / 02</span>
+              <svg viewBox="0 0 480 220" role="img" aria-label="JavaScript quiz interface illustration">
+                <rect x="112" y="25" width="256" height="166" rx="10" fill="#171717" stroke="#E63946" stroke-width="2"/>
+                <rect x="132" y="44" width="48" height="48" rx="12" fill="#35191C" stroke="#FF4D5A"/>
+                <text x="156" y="75" text-anchor="middle" fill="#F5F5F5" font-size="21" font-weight="700" font-family="Verdana">JS</text>
+                <rect x="194" y="48" width="145" height="8" rx="4" fill="#F5F5F5"/>
+                <rect x="194" y="65" width="116" height="5" rx="2" fill="#737373"/>
+                <rect x="132" y="108" width="207" height="10" rx="5" fill="#2A2A2A"/>
+                <rect x="132" y="108" width="128" height="10" rx="5" fill="#E63946"/>
+                <rect x="132" y="133" width="207" height="20" rx="5" fill="#211719" stroke="#2A2A2A"/>
+                <rect x="145" y="140" width="86" height="6" rx="3" fill="#A3A3A3"/>
+                <circle cx="318" cy="143" r="7" fill="#FF4D5A"/>
+                <text x="240" y="177" text-anchor="middle" fill="#A3A3A3" font-size="8" letter-spacing="2">QUIZ · SCORE · REVIEW</text>
+              </svg>
+            </div>
+            <div class="project-info">
+              <div class="project-title-row"><h3 class="project-title">JavaScript Identification Quiz</h3><span class="project-year">COMPLETED</span></div>
+              <p class="project-description">A timed, 10-question quiz on JavaScript basics with progress tracking and a printable results page.</p>
+              <div class="tags"><span class="tag">JavaScript</span><span class="tag">Quiz</span></div>
+              <a class="pill pill-primary" href="javascript-quiz.html">Take the Quiz <span class="arrow" aria-hidden="true">↗</span></a>
             </div>
           </article>
         </div>
@@ -409,9 +499,46 @@
       <a class="back-top" href="#home">Back to top ↑</a>
     </footer>
   </div>
+  </div>
 
   <script>
     (() => {
+      const loginScreen = document.getElementById("login-screen");
+      const loginForm = document.getElementById("login-form");
+      const loginStatus = document.getElementById("login-status");
+      const portfolioApp = document.getElementById("portfolio-app");
+      const logoutButton = document.getElementById("logout-button");
+      const validUsername = "drei";
+      const validPassword = "dreihub";
+
+      function setAuthenticated(authenticated) {
+        loginScreen.hidden = authenticated;
+        portfolioApp.hidden = !authenticated;
+        if (authenticated) {
+          document.getElementById("main").setAttribute("tabindex", "-1");
+          document.getElementById("main").focus();
+        } else {
+          loginForm.reset();
+          document.getElementById("login-username").focus();
+        }
+      }
+
+      loginForm.addEventListener("submit", event => {
+        event.preventDefault();
+        const username = loginForm.elements.username.value.trim();
+        const password = loginForm.elements.password.value;
+        if (username !== validUsername || password !== validPassword) {
+          loginStatus.dataset.state = "error";
+          loginStatus.textContent = "Incorrect username or password.";
+          return;
+        }
+        loginStatus.removeAttribute("data-state");
+        loginStatus.textContent = "";
+        setAuthenticated(true);
+      });
+
+      logoutButton.addEventListener("click", () => setAuthenticated(false));
+
       const menuButton = document.querySelector(".menu-toggle");
       const nav = document.querySelector(".desktop-nav");
       const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
